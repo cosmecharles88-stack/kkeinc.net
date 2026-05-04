@@ -12,170 +12,113 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --kke-blue: #012A6C;
+      --kke-blue-60: rgba(1, 42, 108, 0.28);
+      --kke-blue-20: rgba(1, 42, 108, 0.12);
+      --kke-blue-10: rgba(1, 42, 108, 0.06);
+      --kke-blue-05: rgba(1, 42, 108, 0.035);
+      --kke-blue-dark: #011F4F;
     }
 
-    /* Fix anchor scroll offset for sticky header */
-    section[id] {
-      scroll-margin-top: 100px;
-    }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 100px; }
 
     body {
       font-family: 'Inter', sans-serif;
       color: #0f172a;
       background:
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 34rem),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 38%, #eef4ff 100%);
+        radial-gradient(circle at top left, var(--kke-blue-10), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 38%, rgba(1,42,108,0.08) 100%);
     }
 
-    .nav-link {
-      position: relative;
-      font-weight: 600;
-      color: #334155;
-      transition: color 0.2s ease;
-    }
+    .nav-link { font-weight: 600; color: #334155; }
+    .nav-link:hover { color: var(--kke-blue); }
 
-    .nav-link:hover {
-      color: #2563eb;
-    }
-
-    .enterprise-shell {
-      position: relative;
-    }
-
+    .enterprise-shell { position: relative; }
     .enterprise-shell::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 0; pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(37, 99, 235, 0.08), transparent 22%, transparent 78%, rgba(37, 99, 235, 0.05)),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.78), transparent 18rem);
+        linear-gradient(90deg, var(--kke-blue-10), transparent 22%, transparent 78%, var(--kke-blue-05)),
+        linear-gradient(180deg, rgba(255,255,255,0.78), transparent 18rem);
     }
 
     .premium-card {
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      background: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148,163,184,0.32);
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 18px 45px rgba(15,23,42,0.08);
       backdrop-filter: blur(10px);
     }
-
-    .premium-card:hover {
-      box-shadow: 0 26px 65px rgba(15, 23, 42, 0.13);
-    }
+    .premium-card:hover { box-shadow: 0 26px 65px rgba(15,23,42,0.13); }
 
     .blue-panel {
       background:
-        linear-gradient(135deg, rgba(219, 234, 254, 0.9), rgba(255, 255, 255, 0.92)),
-        radial-gradient(circle at top right, rgba(37, 99, 235, 0.25), transparent 24rem);
-      border-top: 1px solid rgba(147, 197, 253, 0.9);
-      border-bottom: 1px solid rgba(147, 197, 253, 0.9);
+        linear-gradient(135deg, rgba(239,246,255,0.9), rgba(255,255,255,0.94)),
+        radial-gradient(circle at top right, var(--kke-blue-20), transparent 24rem);
+      border-top: 1px solid var(--kke-blue-20);
+      border-bottom: 1px solid var(--kke-blue-20);
     }
 
-    /* stronger contrast helpers */
-    .section-white {
-      background: white;
-      border-top: 1px solid rgba(226, 232, 240, 0.8);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-    }
+    .section-white { background: #fff; border-top:1px solid rgba(226,232,240,0.8); border-bottom:1px solid rgba(226,232,240,0.8);}    
+    .section-soft-blue { background: linear-gradient(180deg, var(--kke-blue-05), #ffffff); }
 
-    .section-soft-blue {
-      background:
-        linear-gradient(180deg, rgba(239, 246, 255, 0.8), rgba(255,255,255,0.95));
-    }
-
-    .divider-line {
-      height: 1px;
-      width: 100%;
-      background: linear-gradient(to right, transparent, rgba(148,163,184,0.5), transparent);
-      margin: 3rem 0;
-    }
-
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #2563eb;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-size: 0.75rem;
-    }
-
-    .section-label::before {
-      content: "";
-      width: 32px;
-      height: 2px;
-      background: #2563eb;
-      display: inline-block;
-    }
+    .section-label { color: var(--kke-blue); font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; display:inline-flex; gap:.5rem; align-items:center; }
+    .section-label::before { content:""; width:32px; height:2px; background: var(--kke-blue); }
 
     .hero-grid {
       background-image:
-        linear-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-      background-size: 34px 34px;
-      position: relative;
-      overflow: hidden;
+        linear-gradient(rgba(15,23,42,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,23,42,0.015) 1px, transparent 1px);
+      background-size: 34px 34px; position: relative; overflow: hidden;
     }
-
-    /* Diagonal enterprise accent */
     .hero-grid::before {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -20%;
-      width: 140%;
-      height: 140%;
-      background: linear-gradient(120deg, transparent 40%, rgba(37, 99, 235, 0.12) 50%, transparent 60%);
+      content:""; position:absolute; top:-40%; left:-20%; width:140%; height:140%;
+      background: linear-gradient(120deg, transparent 40%, var(--kke-blue-10) 50%, transparent 60%);
       transform: rotate(8deg);
       pointer-events: none;
     }
 
-    /* Strong KKE blue accent layer */
-    .hero-grid::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.25), transparent 40%),
-        radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.18), transparent 45%),
-        linear-gradient(135deg, rgba(37, 99, 235, 0.12), transparent 60%);
-      pointer-events: none;
+    .hero-grid > div {
+      position: relative;
+      z-index: 1;
     }
+    
 
-    .image-placeholder {
-      min-height: 260px;
-      background:
-        linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(15, 23, 42, 0.06)),
-        repeating-linear-gradient(45deg, #f8fafc, #f8fafc 10px, #eef2ff 10px, #eef2ff 20px);
-      border: 1px dashed #94a3b8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #475569;
-      font-weight: 700;
+    .btn-primary {
+      background: var(--kke-blue);
+      color:#fff;
+      font-weight:800;
+      border-radius:999px;
+      padding:.9rem 1.35rem;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
+    .btn-primary:hover { background: var(--kke-blue-dark); transform: translateY(-1px); }
 
-    .project-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    .btn-secondary {
+      color: var(--kke-blue);
+      border:1px solid var(--kke-blue-20);
+      background:#fff;
+      font-weight:800;
+      border-radius:999px;
+      padding:.9rem 1.35rem;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition: border 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
-
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.12);
-    }
+    .btn-secondary:hover { border-color: var(--kke-blue); background: var(--kke-blue-05); transform: translateY(-1px); }
 
     .serve-photo {
       min-height: 210px;
       position: relative;
       overflow: hidden;
       border-radius: 1rem;
-      border: 1px solid #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.32);
       background:
-        linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(15, 23, 42, 0.08)),
+        linear-gradient(135deg, var(--kke-blue-10), rgba(15,23,42,0.06)),
         repeating-linear-gradient(45deg, #f8fafc, #f8fafc 10px, #eef2ff 10px, #eef2ff 20px);
     }
 
@@ -194,25 +137,19 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0.05));
+      background: linear-gradient(to top, rgba(15,23,42,0.78), rgba(15,23,42,0.12), rgba(255,255,255,0.05));
       opacity: 0;
       transition: opacity 0.35s ease;
     }
 
-    .serve-card:hover .serve-photo::before {
-      opacity: 1;
-      transform: scale(1.08);
-    }
-
-    .serve-card:hover .serve-photo::after {
-      opacity: 1;
-    }
+    .serve-card:hover .serve-photo::before { opacity: 1; transform: scale(1.08); }
+    .serve-card:hover .serve-photo::after { opacity: 1; }
 
     .serve-photo-content {
       position: relative;
       z-index: 2;
-      height: 100%;
       min-height: 210px;
+      height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -227,9 +164,7 @@
       transition: opacity 0.25s ease;
     }
 
-    .serve-card:hover .serve-placeholder-text {
-      opacity: 0;
-    }
+    .serve-card:hover .serve-placeholder-text { opacity: 0; }
 
     .serve-overlay-text {
       color: white;
@@ -239,10 +174,7 @@
       margin-top: auto;
     }
 
-    .serve-card:hover .serve-overlay-text {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .serve-card:hover .serve-overlay-text { opacity: 1; transform: translateY(0); }
 
     .serve-municipal::before { background-image: url('city-roadwork.jpg'); }
     .serve-commercial::before { background-image: url('warehouse-slab.jpg'); }
@@ -254,8 +186,8 @@
       overflow: hidden;
       border-radius: 2rem;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.14);
+      background: rgba(255,255,255,0.94);
+      box-shadow: 0 28px 80px rgba(15,23,42,0.14);
     }
 
     .project-slide {
@@ -264,14 +196,12 @@
       min-height: 620px;
     }
 
-    .project-slide.active {
-      display: grid;
-    }
+    .project-slide.active { display: grid; }
 
     .slide-image {
       min-height: 620px;
       background:
-        linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(15, 23, 42, 0.06)),
+        linear-gradient(135deg, var(--kke-blue-10), rgba(15,23,42,0.06)),
         repeating-linear-gradient(45deg, #f8fafc, #f8fafc 10px, #eef2ff 10px, #eef2ff 20px);
       border-right: 1px solid #e2e8f0;
       display: flex;
@@ -299,8 +229,8 @@
       width: 46px;
       height: 46px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #cbd5e1;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(148,163,184,0.55);
       color: #0f172a;
       font-size: 1.4rem;
       font-weight: 900;
@@ -308,6 +238,7 @@
       align-items: center;
       justify-content: center;
       transition: background 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
     }
 
     .slide-control:hover {
@@ -315,13 +246,8 @@
       transform: translateY(-50%) scale(1.05);
     }
 
-    .slide-prev {
-      left: 1.25rem;
-    }
-
-    .slide-next {
-      right: 1.25rem;
-    }
+    .slide-prev { left: 1.25rem; }
+    .slide-next { right: 1.25rem; }
 
     .slide-dots {
       position: absolute;
@@ -340,11 +266,12 @@
       background: #cbd5e1;
       border: none;
       transition: background 0.2s ease, width 0.2s ease;
+      cursor: pointer;
     }
 
     .slide-dot.active {
       width: 32px;
-      background: #2563eb;
+      background: var(--kke-blue);
     }
 
     @media (max-width: 900px) {
@@ -360,45 +287,7 @@
         border-bottom: 1px solid #e2e8f0;
       }
 
-      .slide-content {
-        padding: 2rem;
-      }
-    }
-
-    .btn-primary {
-      background: #2563eb;
-      color: white;
-      font-weight: 800;
-      border-radius: 999px;
-      padding: 0.9rem 1.35rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: #1d4ed8;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      color: #2563eb;
-      border: 1px solid #bfdbfe;
-      background: white;
-      font-weight: 800;
-      border-radius: 999px;
-      padding: 0.9rem 1.35rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: border 0.2s ease, background 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: #2563eb;
-      background: #eff6ff;
-      transform: translateY(-1px);
+      .slide-content { padding: 2rem; }
     }
   </style>
 </head>
@@ -418,7 +307,7 @@
         <a class="nav-link" href="#contact">Contact</a>
       </nav>
 
-      <a href="#contact" class="hidden rounded-full bg-blue-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-blue-700 lg:inline-flex">Request Estimate</a>
+      <a href="#contact" class="hidden rounded-full bg-[color:var(--kke-blue)] px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[color:var(--kke-blue-dark)] lg:inline-flex">Request Estimate</a>
     </div>
   </header>
 
@@ -426,12 +315,12 @@
     <section class="hero-grid relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-blue-100/60">
       <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
         <div>
-          <div class="mb-6 inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700">
+          <div class="mb-6 inline-flex rounded-full border border-[color:var(--kke-blue-20)] bg-[color:var(--kke-blue-05)] px-4 py-2 text-sm font-bold text-[color:var(--kke-blue)]">
             North Texas Concrete Restoration
           </div>
 
           <h1 class="max-w-3xl text-4xl font-black tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            <span class="text-blue-600">Restore</span> concrete without replacement, long closures, or wasted budget.
+            <span class="text-[color:var(--kke-blue)]">Restore</span> concrete without replacement, long closures, or wasted budget.
           </h1>
 
           <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
@@ -495,7 +384,7 @@
               <div class="serve-photo-content">
                 <div class="serve-placeholder-text">Municipal Photo Placeholder<br>city-roadwork.jpg</div>
                 <div class="serve-overlay-text">
-                  <div class="text-xs font-black uppercase tracking-widest text-blue-200">Municipal Solutions</div>
+                  <div class="text-xs font-black uppercase tracking-widest text-white/80">Municipal Solutions</div>
                   <div class="mt-1 text-lg font-black">Roadways, sidewalks, bridge approaches</div>
                 </div>
               </div>
@@ -509,7 +398,7 @@
               <div class="serve-photo-content">
                 <div class="serve-placeholder-text">Commercial Photo Placeholder<br>warehouse-slab.jpg</div>
                 <div class="serve-overlay-text">
-                  <div class="text-xs font-black uppercase tracking-widest text-blue-200">Commercial Solutions</div>
+                  <div class="text-xs font-black uppercase tracking-widest text-white/80">Commercial Solutions</div>
                   <div class="mt-1 text-lg font-black">Slabs, tilt walls, premium surfaces</div>
                 </div>
               </div>
@@ -523,7 +412,7 @@
               <div class="serve-photo-content">
                 <div class="serve-placeholder-text">Contractor Photo Placeholder<br>void-filling.jpg</div>
                 <div class="serve-overlay-text">
-                  <div class="text-xs font-black uppercase tracking-widest text-blue-200">Contractor Support</div>
+                  <div class="text-xs font-black uppercase tracking-widest text-white/80">Contractor Support</div>
                   <div class="mt-1 text-lg font-black">Void filling and schedule protection</div>
                 </div>
               </div>
@@ -537,7 +426,7 @@
               <div class="serve-photo-content">
                 <div class="serve-placeholder-text">Residential Photo Placeholder<br>driveway-lift.jpg</div>
                 <div class="serve-overlay-text">
-                  <div class="text-xs font-black uppercase tracking-widest text-blue-200">Residential Repairs</div>
+                  <div class="text-xs font-black uppercase tracking-widest text-white/80">Residential Repairs</div>
                   <div class="mt-1 text-lg font-black">Driveways, patios, pool decks</div>
                 </div>
               </div>
@@ -566,7 +455,7 @@
               <div>Photo Placeholder<br>bridge-approach.jpg</div>
             </div>
             <div class="slide-content">
-              <div class="text-xs font-black uppercase tracking-widest text-blue-600">Municipal / Infrastructure</div>
+              <div class="text-xs font-black uppercase tracking-widest text-[color:var(--kke-blue)]">Municipal / Infrastructure</div>
               <h3 class="mt-3 text-4xl font-black tracking-tight text-slate-950">Bridge Approach Stabilization</h3>
               <p class="mt-5 text-lg leading-8 text-slate-600">Restored approach elevation and ride quality without demolition or extended lane closures.</p>
               <div class="mt-8 rounded-2xl bg-slate-50 p-5">
@@ -581,7 +470,7 @@
               <div>Photo Placeholder<br>longitudinal-joint.jpg</div>
             </div>
             <div class="slide-content">
-              <div class="text-xs font-black uppercase tracking-widest text-blue-600">Roadway Repair</div>
+              <div class="text-xs font-black uppercase tracking-widest text-[color:var(--kke-blue)]">Roadway Repair</div>
               <h3 class="mt-3 text-4xl font-black tracking-tight text-slate-950">Longitudinal Joint Correction</h3>
               <p class="mt-5 text-lg leading-8 text-slate-600">Corrected uneven joints to improve ride quality and reduce long-term pavement stress.</p>
               <div class="mt-8 rounded-2xl bg-slate-50 p-5">
@@ -596,7 +485,7 @@
               <div>Photo Placeholder<br>void-filling.jpg</div>
             </div>
             <div class="slide-content">
-              <div class="text-xs font-black uppercase tracking-widest text-blue-600">Stabilization</div>
+              <div class="text-xs font-black uppercase tracking-widest text-[color:var(--kke-blue)]">Stabilization</div>
               <h3 class="mt-3 text-4xl font-black tracking-tight text-slate-950">Void Filling & Subgrade Support</h3>
               <p class="mt-5 text-lg leading-8 text-slate-600">Filled underlying voids to prevent continued settlement and extend concrete service life.</p>
               <div class="mt-8 rounded-2xl bg-slate-50 p-5">
@@ -611,7 +500,7 @@
               <div>Photo Placeholder<br>bird-bath-drainage.jpg</div>
             </div>
             <div class="slide-content">
-              <div class="text-xs font-black uppercase tracking-widest text-blue-600">Drainage Correction</div>
+              <div class="text-xs font-black uppercase tracking-widest text-[color:var(--kke-blue)]">Drainage Correction</div>
               <h3 class="mt-3 text-4xl font-black tracking-tight text-slate-950">Bird Bath Correction</h3>
               <p class="mt-5 text-lg leading-8 text-slate-600">Corrected low spots to eliminate standing water and improve surface drainage.</p>
               <div class="mt-8 rounded-2xl bg-slate-50 p-5">
@@ -626,7 +515,7 @@
               <div>Photo Placeholder<br>warehouse-foundation.jpg</div>
             </div>
             <div class="slide-content">
-              <div class="text-xs font-black uppercase tracking-widest text-blue-600">Commercial / Industrial</div>
+              <div class="text-xs font-black uppercase tracking-widest text-[color:var(--kke-blue)]">Commercial / Industrial</div>
               <h3 class="mt-3 text-4xl font-black tracking-tight text-slate-950">Warehouse Foundation Repair</h3>
               <p class="mt-5 text-lg leading-8 text-slate-600">Restored slab stability to maintain operational continuity and reduce structural risk.</p>
               <div class="mt-8 rounded-2xl bg-slate-50 p-5">
@@ -641,7 +530,7 @@
               <div>Photo Placeholder<br>tilt-wall-repair.jpg</div>
             </div>
             <div class="slide-content">
-              <div class="text-xs font-black uppercase tracking-widest text-blue-600">Specialty Commercial</div>
+              <div class="text-xs font-black uppercase tracking-widest text-[color:var(--kke-blue)]">Specialty Commercial</div>
               <h3 class="mt-3 text-4xl font-black tracking-tight text-slate-950">Tilt Wall Stabilization</h3>
               <p class="mt-5 text-lg leading-8 text-slate-600">Stabilized structural wall panels and supporting slabs without invasive reconstruction.</p>
               <div class="mt-8 rounded-2xl bg-slate-50 p-5">
@@ -753,7 +642,7 @@
         <div class="overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-950 shadow-2xl">
           <div class="grid lg:grid-cols-2">
             <div class="p-8 text-white sm:p-12">
-              <div class="text-sm font-black uppercase tracking-widest text-blue-300">Contact KKE</div>
+              <div class="text-sm font-black uppercase tracking-widest text-white/80">Contact KKE</div>
               <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Request a site evaluation or budget impact estimate.</h2>
               <p class="mt-5 text-lg leading-8 text-slate-300">Send us the project location, photos, and the concrete issue you need solved. We’ll help determine whether lifting, stabilization, or void filling is the right repair path.</p>
 
@@ -781,15 +670,15 @@
               <div class="grid gap-5">
                 <div>
                   <label class="text-sm font-bold text-slate-700" for="name">Name</label>
-                  <input id="name" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-600" type="text" placeholder="Your name">
+                  <input id="name" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-[color:var(--kke-blue)]" type="text" placeholder="Your name">
                 </div>
                 <div>
                   <label class="text-sm font-bold text-slate-700" for="phone">Phone</label>
-                  <input id="phone" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-600" type="tel" placeholder="(817) 000-0000">
+                  <input id="phone" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-[color:var(--kke-blue)]" type="tel" placeholder="(817) 000-0000">
                 </div>
                 <div>
                   <label class="text-sm font-bold text-slate-700" for="type">Project Type</label>
-                  <select id="type" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-600">
+                  <select id="type" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-[color:var(--kke-blue)]">
                     <option>City / Municipality</option>
                     <option>Commercial / Industrial</option>
                     <option>General Contractor</option>
@@ -798,9 +687,9 @@
                 </div>
                 <div>
                   <label class="text-sm font-bold text-slate-700" for="message">Project Details</label>
-                  <textarea id="message" rows="5" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-600" placeholder="Tell us about the concrete issue, location, approximate size, and urgency."></textarea>
+                  <textarea id="message" rows="5" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-[color:var(--kke-blue)]" placeholder="Tell us about the concrete issue, location, approximate size, and urgency."></textarea>
                 </div>
-                <button type="submit" class="rounded-full bg-blue-600 px-6 py-4 text-sm font-black text-white transition hover:bg-blue-700">Submit Request</button>
+                <button type="submit" class="rounded-full bg-[color:var(--kke-blue)] px-6 py-4 text-sm font-black text-white transition hover:bg-[color:var(--kke-blue-dark)]">Submit Request</button>
                 <p class="text-xs leading-5 text-slate-500">Note: this form is a visual placeholder. It will need to be connected to an email service, form tool, or backend before it can send messages.</p>
               </div>
             </form>
@@ -814,9 +703,9 @@
     <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-slate-500 md:flex-row md:items-center md:justify-between lg:px-8">
       <div class="font-semibold">© 2026 KKE Concrete Lifting. All rights reserved.</div>
       <div class="flex gap-6 font-semibold">
-        <a href="#solutions" class="hover:text-blue-600">Solutions</a>
-        <a href="#projects" class="hover:text-blue-600">Projects</a>
-        <a href="#contact" class="hover:text-blue-600">Contact</a>
+        <a href="#solutions" class="hover:text-[color:var(--kke-blue)]">Solutions</a>
+        <a href="#projects" class="hover:text-[color:var(--kke-blue)]">Projects</a>
+        <a href="#contact" class="hover:text-[color:var(--kke-blue)]">Contact</a>
       </div>
     </div>
   </footer>
@@ -828,6 +717,7 @@
     let currentSlide = 0;
 
     function showSlide(index) {
+      if (!slides.length || !dots.length) return;
       slides[currentSlide].classList.remove('active');
       dots[currentSlide].classList.remove('active');
       currentSlide = (index + slides.length) % slides.length;
@@ -835,12 +725,14 @@
       dots[currentSlide].classList.add('active');
     }
 
-    prevButton.addEventListener('click', () => showSlide(currentSlide - 1));
-    nextButton.addEventListener('click', () => showSlide(currentSlide + 1));
+    if (slides.length && dots.length && prevButton && nextButton) {
+      prevButton.addEventListener('click', () => showSlide(currentSlide - 1));
+      nextButton.addEventListener('click', () => showSlide(currentSlide + 1));
 
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => showSlide(index));
-    });
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => showSlide(index));
+      });
+    }
   </script>
 </body>
 </html>
