@@ -117,9 +117,10 @@
       overflow: hidden;
       border-radius: 1rem;
       border: 1px solid rgba(148, 163, 184, 0.32);
-      background:
-        linear-gradient(135deg, var(--kke-blue-10), rgba(15,23,42,0.06)),
-        repeating-linear-gradient(45deg, #f8fafc, #f8fafc 10px, #eef2ff 10px, #eef2ff 20px);
+      background-size: cover;
+      background-position: center;
+      background-image: var(--before-img),
+        linear-gradient(135deg, var(--kke-blue-10), rgba(15,23,42,0.06));
     }
 
     .serve-photo::before {
@@ -128,6 +129,7 @@
       inset: 0;
       background-size: cover;
       background-position: center;
+      background-image: var(--after-img);
       opacity: 0;
       transform: scale(1);
       transition: opacity 0.35s ease, transform 0.35s ease;
@@ -176,10 +178,10 @@
 
     .serve-card:hover .serve-overlay-text { opacity: 1; transform: translateY(0); }
 
-    .serve-municipal::before { background-image: url('city-roadwork.jpg'); }
-    .serve-commercial::before { background-image: url('warehouse-slab.jpg'); }
-    .serve-contractors::before { background-image: url('void-filling.jpg'); }
-    .serve-residential::before { background-image: url('driveway-lift.jpg'); }
+    .serve-municipal { --before-img: url('city-roadwork-before.jpg'); --after-img: url('city-roadwork-after.jpg'); }
+    .serve-commercial { --before-img: url('warehouse-slab-before.jpg'); --after-img: url('warehouse-slab-after.jpg'); }
+    .serve-contractors { --before-img: url('void-filling-before.jpg'); --after-img: url('void-filling-after.jpg'); }
+    .serve-residential { --before-img: url('driveway-lift-before.jpg'); --after-img: url('driveway-lift-after.jpg'); }
 
     .project-slideshow {
       position: relative;
